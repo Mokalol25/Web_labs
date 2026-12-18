@@ -1,0 +1,27 @@
+.favorites-page-layout {
+  display: flex;
+  gap: 32px;
+  padding: 40px 32px;
+  background-color: #fdfdfd;
+  min-height: calc(100vh - 70px);
+  align-items: flex-start;
+}
+
+.favorites-content {
+  flex: 1;
+}
+
+.favorites-content h2 {
+  color: #2b2d42;
+  font-size: 32px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+
+.favorites-empty {
+  text-align: center;
+  color: #8d99ae;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 60px;
+}
