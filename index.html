@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна 4 — Створення та редагування</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a class="brand" href="#top" aria-label="На головну">МОЯ КОЛЕКЦІЯ<span>.</span></a>
+        </div>
+    </header>
+    <main id="top">
+      <section class="catalog-section" aria-labelledby="catalog-title">
+        <div class="container">
+            <div class="catalog-heading">
+                <div>
+                    <p class="eyebrow">КАРТКИ ТА СПІЛЬНИЙ КОШИК</p>
+                    <h1 id="catalog-title">Моя колекція</h1>
+                </div>
+                <div class="heading-actions">
+                    <div class="catalog-summary">
+                        <span>Вартість колекції: <strong id="catalog-total-price">0 грн</strong></span>
+                        <span>Загальна вага: <strong id="catalog-total-carats">0 ct</strong></span>
+                    </div>
+                    <button class="button button-primary" id="add-product-button" type="button">+ Додати картку</button>
+                </div>
+            </div>
+            <div class="store-layout">
+                <div class="product-area">
+                    <form class="catalog-tools" id="catalog-search-form" role="search">
+                        <label class="search-field" for="product-search">
+                            <span class="search-icon" aria-hidden="true">⌕</span>
+                            <input id="product-search" type="search" placeholder="Пошук за назвою, кольором..." autocomplete="off">
+                        </label>
+                        <button class="button button-primary" type="submit">Шукати</button>
+                        <label class="sort-field" for="product-sort">
+                            <span>Сортувати</span>
+                            <select id="product-sort">
+                                <option value="default">За замовчуванням</option>
+                                <option value="price-asc">Сума: від дешевших</option>
+                                <option value="price-desc">Сума: від дорожчих</option>
+                                <option value="color-asc">Колір: А–Я</option>
+                                <option value="carats-asc">Карати: за зростанням</option>
+                                <option value="carats-desc">Карати: за спаданням</option>
+                            </select>
+                        </label>
+                    </form>
+                    <div class="product-grid" id="product-grid" aria-live="polite"></div>
+                    <p class="empty-state" id="empty-products" hidden>Карток поки немає.</p>
+                    <p class="empty-state search-empty" id="empty-search" hidden>За вашим запитом нічого не знайдено.</p>
+                </div>
+                <aside class="cart-panel" id="cart-panel" aria-labelledby="cart-title">
+                    <div class="cart-heading">
+                        <h2 id="cart-title">Загальний кошик</h2>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </div>
+                    <p class="cart-empty" id="cart-empty">Кошик поки порожній.</p>
+                    <div class="cart-items" id="cart-items"></div>
+                    <div class="cart-total"><span>Разом</span><strong id="cart-total">0 грн</strong></div>
+                </aside>
+            </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="form-dialog product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+        <form class="dialog-form" id="product-form" novalidate>
+            <button class="dialog-close" type="button" data-close aria-label="Закрити">&times;</button>
+            <p class="eyebrow">КЕРУВАННЯ КАТАЛОГОМ</p>
+            <h2 id="product-dialog-title">Новий камінь</h2>
+            <label for="product-name">Назва картки</label>
+            <input id="product-name" name="name" type="text" required minlength="2" maxlength="60">
+            <label for="product-origin">Походження або різновид</label>
+            <input id="product-origin" name="origin" type="text" required maxlength="80">
+            <label for="product-color">Колір</label>
+            <input id="product-color" name="color" type="text" required maxlength="40" placeholder="Наприклад, синій">
+            <label for="product-carats">Каратність</label>
+            <input id="product-carats" name="carats" type="number" min="0.01" max="500" step="0.01" required>
+            <label for="product-price">Ціна, грн</label>
+            <input id="product-price" name="price" type="number" min="1" step="1" required>
+            <label for="product-image">Посилання на фото</label>
+            <input id="product-image" name="image" type="url" placeholder="https://...">
+            <label for="product-description">Опис</label>
+            <textarea id="product-description" name="description" rows="3" minlength="5" maxlength="240" required></textarea>
+            <button class="button button-primary form-submit" type="submit">Зберегти камінь</button>
+        </form>
+    </dialog>
+
+    <dialog class="form-dialog error-dialog" id="error-dialog" aria-labelledby="error-dialog-title">
+        <div class="dialog-form">
+            <button class="dialog-close" type="button" data-close aria-label="Закрити">&times;</button>
+            <p class="eyebrow error-eyebrow">ПОМИЛКА ВАЛІДАЦІЇ</p>
+            <h2 id="error-dialog-title">Перевірте введені дані</h2>
+            <ul class="error-list" id="error-list"></ul>
+            <button class="button button-primary form-submit" type="button" data-close>Зрозуміло</button>
+        </div>
+    </dialog>
+
+    <script src="js/store.js" defer></script>
+</body>
+</html>
