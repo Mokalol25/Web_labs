@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Картки</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a class="brand" href="#top" aria-label="На головну">МОЯ КОЛЕКЦІЯ<span>.</span></a>
+        </div>
+    </header>
+    <main id="top">
+      <section class="catalog-section" aria-labelledby="catalog-title">
+        <div class="container">
+            <div class="catalog-heading">
+                <div>
+                    <p class="eyebrow">КАРТКИ ТА СПІЛЬНИЙ КОШИК</p>
+                    <h1 id="catalog-title">Моя колекція</h1>
+                </div>
+                <button class="button button-primary" id="add-product-button" type="button">+ Додати картку</button>
+            </div>
+            <div class="store-layout">
+                <div class="product-area">
+                    <form class="catalog-tools" id="catalog-search-form" role="search">
+                        <label class="search-field" for="product-search">
+                            <span class="search-icon" aria-hidden="true">⌕</span>
+                            <input id="product-search" type="search" placeholder="Пошук за назвою, кольором..." autocomplete="off">
+                        </label>
+                        <button class="button button-primary" type="submit">Шукати</button>
+                        <label class="sort-field" for="product-sort">
+                            <span>Сортувати</span>
+                            <select id="product-sort">
+                                <option value="default">За замовчуванням</option>
+                                <option value="price-asc">Сума: від дешевших</option>
+                                <option value="price-desc">Сума: від дорожчих</option>
+                                <option value="color-asc">Колір: А–Я</option>
+                                <option value="carats-asc">Карати: за зростанням</option>
+                                <option value="carats-desc">Карати: за спаданням</option>
+                            </select>
+                        </label>
+                    </form>
+                    <div class="product-grid" id="product-grid" aria-live="polite"></div>
+                    <p class="catalog-message" id="catalog-message" role="status" aria-live="polite" hidden></p>
+                    <p class="empty-state" id="empty-products" hidden>Карток поки немає.</p>
+                    <p class="empty-state search-empty" id="empty-search" hidden>За вашим запитом нічого не знайдено.</p>
+                </div>
+                <aside class="cart-panel" id="cart-panel" aria-labelledby="cart-title">
+                    <div class="cart-heading">
+                        <h2 id="cart-title">Загальний кошик</h2>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </div>
+                    <p class="cart-empty" id="cart-empty">Кошик поки порожній.</p>
+                    <div class="cart-items" id="cart-items"></div>
+                    <div class="cart-total"><span>Разом</span><strong id="cart-total">0 грн</strong></div>
+                </aside>
+            </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="form-dialog product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+        <form class="dialog-form" id="product-form">
+            <button class="dialog-close" type="button" data-close aria-label="Закрити">&times;</button>
+            <p class="eyebrow">КЕРУВАННЯ КАТАЛОГОМ</p>
+            <h2 id="product-dialog-title">Новий камінь</h2>
+            <label for="product-name">Назва картки</label>
+            <input id="product-name" name="name" type="text" required maxlength="60">
+            <label for="product-origin">Походження або різновид</label>
+            <input id="product-origin" name="origin" type="text" required maxlength="80">
+            <label for="product-color">Колір</label>
+            <input id="product-color" name="color" type="text" required maxlength="40" placeholder="Наприклад, синій">
+            <label for="product-carats">Каратність</label>
+            <input id="product-carats" name="carats" type="number" min="0.01" step="0.01" required>
+            <label for="product-price">Ціна, грн</label>
+            <input id="product-price" name="price" type="number" min="1" step="1" required>
+            <label for="product-image">Посилання на фото</label>
+            <input id="product-image" name="image" type="url" placeholder="https://...">
+            <label for="product-description">Опис</label>
+            <textarea id="product-description" name="description" rows="3" maxlength="240" required></textarea>
+            <p class="form-message" id="product-message" role="status" aria-live="polite"></p>
+            <button class="button button-primary form-submit" type="submit">Зберегти камінь</button>
+        </form>
+    </dialog>
+
+    <script src="js/store.js" defer></script>
+</body>
+</html>
