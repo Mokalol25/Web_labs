@@ -1,0 +1,19 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: #2b2d42;
+  color: white;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.header nav a {
+  color: white;
+  margin-left: 24px;
+  text-decoration: none;
+  font-weight: bold;
+}

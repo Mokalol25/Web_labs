@@ -1,0 +1,38 @@
+.filters-bar {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.search-input, .custom-select {
+  height: 48px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: inherit;
+  margin: 0 !important;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input {
+  padding: 0 16px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.custom-select {
+  padding: 0 16px;
+  background-color: #ffffff;
+  color: #2b2d42;
+  cursor: pointer;
+}
+
+.search-input:focus, .custom-select:focus {
+  border-color: #ef233c;
+  box-shadow: 0 0 0 2px rgba(239, 35, 60, 0.2);
+}
