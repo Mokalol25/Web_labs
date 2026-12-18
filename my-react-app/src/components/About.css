@@ -1,0 +1,44 @@
+.about-section {
+  background-color: #fdfdfd;
+}
+
+.about-text {
+  max-width: 600px;
+  margin: 0 auto 24px auto;
+  line-height: 160%;
+}
+
+.about-collapse-wrapper {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-20px);
+  transition: max-height 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
+}
+
+.about-collapse-wrapper.open {
+  max-height: 1000px;
+  opacity: 1;
+  transform: translateY(0);
+  margin-bottom: 32px;
+}
+
+.about-extra-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin: 16px auto 0 auto;
+  max-width: 1000px;
+}
+
+.about-card {
+  background: #ffffff;
+  border: 1px solid #e2e2e9;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.about-card h3 { margin-top: 0; color: #2b2d42; font-size: 18px; }
+.about-card p { color: #555555; font-size: 14px; line-height: 150%; margin-bottom: 0; }
