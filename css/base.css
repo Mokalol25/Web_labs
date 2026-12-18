@@ -1,0 +1,82 @@
+@font-face {
+    font-family: 'Helvetica';
+    font-style: normal;
+    src: local('Helvetica'), url('../font/helvetica/Helvetica.woff') format('woff');
+}
+
+@font-face {
+    font-family: 'Helvetica-Oblique';
+    font-style: normal;
+    src: local('Helvetica'), url('../font/helvetica/Helvetica-Oblique.woff') format('woff');
+}
+
+@font-face {
+    font-family: 'Avenir';
+    font-style: normal;
+    src: local('Avenir'), url('../font/avenir/Avenir.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Avenir-Heavy';
+    font-style: normal;
+    src: local('Avenir-Heavy'), url('../font/avenir/Avenir-Heavy.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Avenir-Light';
+    font-style: normal;
+    src: local('Avenir-Light'), url('../font/avenir/Avenir-Light.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Avenir-Medium';
+    font-style: normal;
+    src: local('Avenir-Medium'), url('../font/avenir/Avenir-Medium.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Avenir-Book';
+    font-style: normal;
+    src: local('Avenir-Book'), url('../font/avenir/Avenir-Book.ttf') format('truetype');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #FFFFFF;
+    overflow-x: hidden;
+}
+
+body.menu_open {
+    overflow: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1150px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}

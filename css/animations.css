@@ -1,0 +1,37 @@
+/* Анімація 1: плавна поява блоків знизу вгору */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Анімація 2: плавне ширяння головної ілюстрації */
+@keyframes floatImage {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Анімація 3: м'яка пульсація кнопки зворотного зв'язку */
+@keyframes pulseChat {
+    0% {
+        box-shadow: 0 0 0 0 rgba(156, 105, 226, 0.45);
+    }
+    70% {
+        box-shadow: 0 0 0 14px rgba(156, 105, 226, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(156, 105, 226, 0);
+    }
+}
